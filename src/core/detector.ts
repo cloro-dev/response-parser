@@ -36,7 +36,7 @@ export class ProviderDetector {
       // Check for Perplexity-specific structure
       (response: any) => {
         const html = response?.result?.html || response?.html || '';
-        return html.includes('prose') && !html.includes('grok.com') && !html.includes('chatgpt.com') && !html.includes('www.meta.ai');
+        return html.includes('prose') && !html.includes('grok.com') && !html.includes('chatgpt.com');
       },
     ],
     COPILOT: [
@@ -104,11 +104,18 @@ export class ProviderDetector {
         const html = response?.result?.html || response?.html || '';
         return html.includes('<base href="https://www.meta.ai');
       },
-      // Check for the Meta AI logo and the logged-out prompt composer. The
-      // answer also has the "prose" class, which the Perplexity pattern reads.
+      // The answer also has the "prose" class, which one Perplexity pattern
+      // reads. The logo and the composer are separate patterns, so that a page
+      // without the base URL still scores higher as Meta AI.
+      // Check for the Meta AI logo
       (response: any) => {
         const html = response?.result?.html || response?.html || '';
-        return html.includes('meta-ai-orbit-logo') || html.includes('data-slot="logged-out-composer-input"');
+        return html.includes('meta-ai-orbit-logo');
+      },
+      // Check for the logged-out prompt composer
+      (response: any) => {
+        const html = response?.result?.html || response?.html || '';
+        return html.includes('data-slot="logged-out-composer-input"');
       },
     ],
   };
