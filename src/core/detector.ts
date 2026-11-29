@@ -98,6 +98,26 @@ export class ProviderDetector {
         return html.includes('cdn.grok.com') || html.includes('vaul-drawer');
       },
     ],
+    META_AI: [
+      // Check for the base URL that the Meta AI page sets
+      (response: any) => {
+        const html = response?.result?.html || response?.html || '';
+        return html.includes('<base href="https://www.meta.ai');
+      },
+      // The answer also has the "prose" class, which one Perplexity pattern
+      // reads. The logo and the composer are separate patterns, so that a page
+      // without the base URL still scores higher as Meta AI.
+      // Check for the Meta AI logo
+      (response: any) => {
+        const html = response?.result?.html || response?.html || '';
+        return html.includes('meta-ai-orbit-logo');
+      },
+      // Check for the logged-out prompt composer
+      (response: any) => {
+        const html = response?.result?.html || response?.html || '';
+        return html.includes('data-slot="logged-out-composer-input"');
+      },
+    ],
   };
 
   /**
@@ -113,6 +133,7 @@ export class ProviderDetector {
       AIMODE: 0,
       BING_AIMODE: 0,
       GROK: 0,
+      META_AI: 0,
     };
 
     // Score each provider based on pattern matches

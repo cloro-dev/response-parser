@@ -1,12 +1,12 @@
 # @cloro-dev/response-parser
 
-A TypeScript library that parses and renders AI answers from ChatGPT, Google AI Overview, Google AI Mode, Gemini and Bing AI Mode, as [cloro](https://cloro.dev) returns them. cloro is the API for AI answers.
+A TypeScript library that parses and renders AI answers from ChatGPT, Google AI Overview, Google AI Mode, Gemini, Bing AI Mode and Meta AI, as [cloro](https://cloro.dev) returns them. cloro is the API for AI answers.
 
 > **Framework-Agnostic**: This library returns HTML strings that can be rendered in any framework (React, Vue, Svelte, vanilla JS, etc.).
 
 ## Features
 
-- 🤖 **Multi-Provider Support**: ChatGPT, Google AI Overview, Google AI Mode, Gemini and Bing AI Mode. Stored Perplexity, Copilot and Grok responses still render
+- 🤖 **Multi-Provider Support**: ChatGPT, Google AI Overview, Google AI Mode, Gemini, Bing AI Mode and Meta AI. Stored Perplexity, Copilot and Grok responses still render
 - 🔍 **Auto-Detection**: Automatically detects the AI provider from response structure
 - 🎨 **Built-in Styling**: Provider-specific styling
 - 🔧 **Framework-Agnostic**: Pure HTML output for any framework
@@ -111,13 +111,13 @@ Parse an AI response with auto-detected provider.
 **Options:**
 
 - `removeLinks`: `boolean` - Make all hyperlinks in the HTML not clickable. The parser removes the `href` and keeps the link text and its style (default: `false`)
-- `removeHeader`: `boolean` - Remove navigation bar/header (default: `false`; `true` for AI Overview & AI Mode. ChatGPT, Perplexity, Gemini, Copilot, Grok, AI Overview & AI Mode)
-- `removeFooter`: `boolean` - Remove follow-up input box/footer (default: `false`; `true` for AI Overview & AI Mode. ChatGPT, Perplexity, Gemini, Copilot, Grok, AI Overview & AI Mode)
-- `removeSidebar`: `boolean` - Remove sidebar (default: `false`, ChatGPT, Gemini, Perplexity, Copilot & AI Mode)
-- `removeSources`: `boolean` - Remove sources/references panel (default: `false`, ChatGPT, Gemini, Perplexity, Copilot & Grok)
+- `removeHeader`: `boolean` - Remove navigation bar/header (default: `false`; `true` for AI Overview & AI Mode. ChatGPT, Perplexity, Gemini, Copilot, Grok, AI Overview, AI Mode & Meta AI)
+- `removeFooter`: `boolean` - Remove follow-up input box/footer (default: `false`; `true` for AI Overview & AI Mode. ChatGPT, Perplexity, Gemini, Copilot, Grok, AI Overview, AI Mode & Meta AI)
+- `removeSidebar`: `boolean` - Remove sidebar (default: `false`, ChatGPT, Gemini, Perplexity, Copilot, AI Mode & Meta AI)
+- `removeSources`: `boolean` - Remove sources/references panel (default: `false`, ChatGPT, Gemini, Perplexity, Copilot, Grok, Bing AI Mode & Meta AI)
 - `invertColors`: `boolean` - Invert the colors of the page. A light page becomes dark and a dark page becomes light. Images, videos and other media keep their colors (default: `false`, all providers)
 
-> **Note:** Cookie/privacy banners are automatically removed for ChatGPT, AI Mode, Copilot, Grok, and Perplexity — no option needed. Sign-in prompts are automatically removed for Gemini and Perplexity.
+> **Note:** Cookie/privacy banners are automatically removed for ChatGPT, AI Mode, Copilot, Grok, and Perplexity — no option needed. Sign-in prompts are automatically removed for Gemini, Perplexity and Meta AI. For Meta AI, the parser also always hides toasts and open dialogs.
 
 **Returns:** `ParsedResponse | null`
 
@@ -149,7 +149,8 @@ type AIProvider =
   | 'AIOVERVIEW'
   | 'AIMODE'
   | 'BING_AIMODE'
-  | 'GROK';
+  | 'GROK'
+  | 'META_AI';
 ```
 
 `PERPLEXITY`, `COPILOT` and `GROK` are for stored responses only: cloro discontinued those endpoints. Use `BING_AIMODE` for Bing's AI answers.
@@ -166,6 +167,7 @@ type AIProvider =
 | AI Mode     | ✅     | Sidebar, header, footer removal, auto cookie banner hiding  |
 | Bing AI Mode | ✅    | Renders the whole answer (from the answer frame's `srcdoc`); header (reasoning panel) and sources removal |
 | Grok        | ⚠️ Deprecated | Sources removal, auto cookie banner hiding                  |
+| Meta AI     | ✅     | Sidebar, header, footer, sources removal, auto login button, toast and dialog hiding |
 
 ## Common Use Cases
 
@@ -254,6 +256,12 @@ console.log("Detected:", parsed.provider);
 The core parsing logic is identical - you just need to handle the HTML rendering yourself in your framework of choice.
 
 ## What's Changed
+
+### v0.8.0
+
+- ✅ **Added** Meta AI provider (`META_AI`) for the Meta AI pages that the cloro API returns (`/v1/monitor/meta-ai`). Before, the parser detected these pages as Perplexity, and the Grok provider did not hide the parts of the page
+- ✅ **Added** Meta AI `removeHeader` hides the title bar above the conversation. `removeFooter` hides the prompt box ("Ask a follow up..."). `removeSidebar` hides the left rail. `removeSources` hides the citation chips in the text and the "Sources" button below the answer. The answer text stays, and the entity names in the text (for example "NASA") stay
+- ✅ **Added** Meta AI "Log in" and "Sign up" buttons, toasts and open dialogs are always hidden
 
 ### v0.7.4
 

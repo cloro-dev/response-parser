@@ -8,7 +8,8 @@ export type AIProvider =
   | 'AIOVERVIEW'
   | 'AIMODE'
   | 'BING_AIMODE'
-  | 'GROK';
+  | 'GROK'
+  | 'META_AI';
 
 export interface ParsedResponse {
   provider: AIProvider;

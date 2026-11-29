@@ -8,6 +8,7 @@ import { AIOverviewProvider } from '../providers/ai-overview';
 import { AIModeProvider } from '../providers/ai-mode';
 import { BingAiModeProvider } from '../providers/bing-ai-mode';
 import { GrokProvider } from '../providers/grok';
+import { MetaAiProvider } from '../providers/meta-ai';
 import { removeScripts } from './html';
 
 /**
@@ -98,6 +99,7 @@ export class AIResponseParser {
     this.providers.set('AIMODE', new AIModeProvider());
     this.providers.set('BING_AIMODE', new BingAiModeProvider());
     this.providers.set('GROK', new GrokProvider());
+    this.providers.set('META_AI', new MetaAiProvider());
   }
 
   /**
