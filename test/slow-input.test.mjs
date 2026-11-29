@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parser } from '../dist/index.esm.js';
 
-const providers = ['CHATGPT', 'GEMINI', 'PERPLEXITY', 'COPILOT', 'AIMODE', 'AIOVERVIEW', 'BING_AIMODE', 'GROK'];
+const providers = ['CHATGPT', 'GEMINI', 'PERPLEXITY', 'COPILOT', 'AIMODE', 'AIOVERVIEW', 'BING_AIMODE', 'GROK', 'META_AI'];
 const allOptions = {
   removeLinks: true,
   removeHeader: true,

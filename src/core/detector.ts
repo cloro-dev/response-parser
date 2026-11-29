@@ -36,7 +36,7 @@ export class ProviderDetector {
       // Check for Perplexity-specific structure
       (response: any) => {
         const html = response?.result?.html || response?.html || '';
-        return html.includes('prose') && !html.includes('grok.com') && !html.includes('chatgpt.com');
+        return html.includes('prose') && !html.includes('grok.com') && !html.includes('chatgpt.com') && !html.includes('www.meta.ai');
       },
     ],
     COPILOT: [
@@ -98,6 +98,19 @@ export class ProviderDetector {
         return html.includes('cdn.grok.com') || html.includes('vaul-drawer');
       },
     ],
+    META_AI: [
+      // Check for the base URL that the Meta AI page sets
+      (response: any) => {
+        const html = response?.result?.html || response?.html || '';
+        return html.includes('<base href="https://www.meta.ai');
+      },
+      // Check for the Meta AI logo and the logged-out prompt composer. The
+      // answer also has the "prose" class, which the Perplexity pattern reads.
+      (response: any) => {
+        const html = response?.result?.html || response?.html || '';
+        return html.includes('meta-ai-orbit-logo') || html.includes('data-slot="logged-out-composer-input"');
+      },
+    ],
   };
 
   /**
@@ -113,6 +126,7 @@ export class ProviderDetector {
       AIMODE: 0,
       BING_AIMODE: 0,
       GROK: 0,
+      META_AI: 0,
     };
 
     // Score each provider based on pattern matches
