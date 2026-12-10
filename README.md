@@ -1,6 +1,6 @@
 # @cloro-dev/response-parser
 
-A TypeScript library that parses and renders AI answers from ChatGPT, Google AI Overview, Google AI Mode, Gemini, Bing AI Mode and Meta AI, as [cloro](https://cloro.dev) returns them. cloro is the API for AI answers.
+A TypeScript library that parses and renders AI answers from ChatGPT, Google AI Overview, Google AI Mode, Gemini, Bing AI Mode and Meta AI, as [cloro](https://cloro.com) returns them. cloro is the API for AI answers.
 
 > **Framework-Agnostic**: This library returns HTML strings that can be rendered in any framework (React, Vue, Svelte, vanilla JS, etc.).
 
