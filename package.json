@@ -1,6 +1,6 @@
 {
   "name": "@cloro-dev/response-parser",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "type": "module",
   "description": "Parse and render AI answers from ChatGPT, Google AI Overview, Google AI Mode, Gemini, Bing AI Mode and Meta AI",
   "main": "dist/index.cjs",

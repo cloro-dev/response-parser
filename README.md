@@ -257,6 +257,10 @@ The core parsing logic is identical - you just need to handle the HTML rendering
 
 ## What's Changed
 
+### v0.8.1
+
+- Links to the website, docs and dashboard now use cloro.com. The API base URL stays api.cloro.dev.
+
 ### v0.8.0
 
 - ✅ **Added** Meta AI provider (`META_AI`) for the Meta AI pages that the cloro API returns (`/v1/monitor/meta-ai`). Before, the parser detected these pages as Perplexity, and the Grok provider did not hide the parts of the page
